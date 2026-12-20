@@ -1,4 +1,4 @@
-namespace core;
+namespace id_urn_core;
 import std;
 
 fn is_alnum(b: u8) -> bool {
