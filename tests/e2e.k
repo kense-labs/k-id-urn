@@ -16,5 +16,10 @@ fn main() {
 
     // 03: empty NSS rejected
     assert(id_urn::parse_urn("urn:uuid:", p) == 3);
+
+    // 04: invalid NID chars & NSS/ok diagnostics
+    assert(id_urn::parse_urn("urn:a!:123", p) == 2);
+    assert(id_urn::urn_diagnostic(3) == "invalid URN namespace-specific string (NSS)");
+    assert(id_urn::urn_diagnostic(0) == "ok");
     print("E2E OK");
 }
