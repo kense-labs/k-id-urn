@@ -1,6 +1,6 @@
 # k-id-urn
 
-K0192 · 统一资源名称 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0192 · 统一资源名称 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 8141 统一资源名称(urn:<NID>:<NSS>)解析器，校验大小写无关 urn 前缀、2..32 字符 NID 语法与非空合法 NSS。
 
@@ -11,7 +11,7 @@ RFC 8141 统一资源名称(urn:<NID>:<NSS>)解析器，校验大小写无关 ur
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import id_urn;`：
 
 ```sh
-k add kense-labs/k-id-urn --version "^0.1.0"
+k add kense-labs/k-id-urn --version "^0.1.1"
 k lock
 k audit
 ```
