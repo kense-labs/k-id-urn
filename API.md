@@ -3,8 +3,13 @@
 建议导入名为 `id_urn`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-parse_urn(input, options) -> Result
-urn_diagnostic(error) -> Diagnostic
+parse_urn(s: const u8[:], out: UrnParts&) -> i64
+is_valid_urn(s: const u8[:]) -> bool
+nid_slice(s: const u8[:], p: UrnParts) -> const u8[:]
+nss_slice(s: const u8[:], p: UrnParts) -> const u8[:]
+format_urn(nid: const u8[:], nss: const u8[:], out: u8[>..]&) -> i64
+urn_eq(a: const u8[:], b: const u8[:]) -> bool
+urn_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

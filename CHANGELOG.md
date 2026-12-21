@@ -2,6 +2,11 @@
 
 All notable changes to `k-id-urn` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- Added `is_valid_urn`, `nid_slice`, `nss_slice`, `format_urn`, and `urn_eq` to `id_urn`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

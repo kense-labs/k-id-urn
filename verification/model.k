@@ -32,10 +32,15 @@ fn main() {
         var ok = true;
         if want {
             if rc != 0 || p.nid_len < 2 || p.nss_len < 1 || p.nss_start + p.nss_len != s.len { ok = false; }
+            if !id_urn::is_valid_urn(s) || id_urn::nid_slice(s, p).len != p.nid_len || id_urn::nss_slice(s, p).len != p.nss_len { ok = false; }
         } else {
-            if rc == 0 || p.nid_len != 0 || p.nss_len != 0 { ok = false; }
+            if rc == 0 || p.nid_len != 0 || p.nss_len != 0 || id_urn::is_valid_urn(s) { ok = false; }
         }
         law(k, want, rc == 0, ok);
         k += 1;
     }
+    var buf: u8[>..] = [];
+    let frc = id_urn::format_urn("ISBN", "0451450523", buf);
+    let post_f = frc == 0 && id_urn::urn_eq("URN:isbn:0451450523", buf[..]) && !id_urn::urn_eq("urn:isbn:a", "urn:isbn:A");
+    law(k, true, frc == 0, post_f);
 }
