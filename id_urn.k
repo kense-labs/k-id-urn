@@ -9,14 +9,14 @@ struct UrnParts {
     nss_len:   i64 = 0,
 }
 
-fn urn_diagnostic(rc: i64) -> const u8[:] {
+inline fn urn_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing urn: scheme prefix"; }
     if rc == 2 { return "invalid URN namespace identifier (NID)"; }
     return "invalid URN namespace-specific string (NSS)";
 }
 
-fn parse_urn(s: const u8[:], out: UrnParts&) -> i64 {
+inline fn parse_urn(s: const u8[:], out: UrnParts&) -> i64 {
     out = UrnParts { .. };
     if !id_urn_core::has_urn_prefix(s) {
         return 1;
@@ -26,7 +26,7 @@ fn parse_urn(s: const u8[:], out: UrnParts&) -> i64 {
         if s[i] == 58 { colon2 = i; break; }
     }
     if colon2 < 0 { return 2; }
-    let nid = s[4..colon2];
+    let nid = id_urn_core::_k_sub(s[..], 4, colon2);
     if nid.len < 2 || nid.len > 32 {
         return 2;
     }
