@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `7c686183740772e286b93312c909c63d3cecf381`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2c647730b40706445d7db972d4f566ebcbdbaeb9`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 8141 统一资源名称(urn:<NID>:<NSS>)解析器，校验大小写无关 urn 前缀、2..32 字符 NID 语法与非空合法 NSS。
-- [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 8 个，为假的有 8 个。
+- [独立判据及枚举](model.k) 生成 17 个观察值，期望为真的有 9 个，为假的有 8 个。
 - 输入边界为枚举合法 URN、1 字符非法 NID、非法首尾连字符、空 NSS 与非法空格字符样本，验证切片边界与拒绝规则。
-- 契约文件 SHA-256 为 `ddd67286acc3c477ea0256e74974b86671704724010d24992fea85c013afae88`。
+- 契约文件 SHA-256 为 `7549218c7b011bc81c4516a991066890560676eb48ffa6b16f75e05c80faece9`。
 
 ## 结果
 
 ```text
-states: 31 generated, 16 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=15 Evaluate=15
-VERDICT: PASS
 states: 33 generated, 17 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=16 Evaluate=16
+VERDICT: PASS
+states: 35 generated, 18 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=17 Evaluate=17
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if nid.len < 2 || nid.len > 32` 改为 `if nid.len < 1 || nid.len > 32` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if colon2 < 6 { return 2; }` 改为 `if colon2 < 5 { return 2; }` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
