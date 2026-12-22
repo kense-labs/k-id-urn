@@ -2,7 +2,14 @@
   "scope": "RFC 8141 统一资源名称(urn:<NID>:<NSS>)解析器，校验大小写无关 urn 前缀、2..32 字符 NID 语法与非空合法 NSS。",
   "domain": "枚举合法 URN、1 字符非法 NID、非法首尾连字符、空 NSS 与非法空格字符样本，验证切片边界与拒绝规则。",
   "mutant": [
-    "if nid.len < 2 || nid.len > 32",
-    "if nid.len < 1 || nid.len > 32"
-  ]
+    "if colon2 < 6 { return 2; }",
+    "if colon2 < 5 { return 2; }"
+  ],
+  "verifiedBounds": {
+    "full": 17,
+    "prefix": 16,
+    "previousFull": 16,
+    "previousSource": "7c686183740772e286b93312c909c63d3cecf381",
+    "preservedRowsSha256": "705814ae73773fc21332590c7faed07a1f2bac4a4be676e2ece55b0069adc9cd"
+  }
 }
